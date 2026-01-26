@@ -25,7 +25,7 @@
     // Gallery state
     let currentImageIndex = 0;
     const galleryImages = Array.from(galleryItems).map(item => ({
-        src: item.querySelector('img').src,
+        src: item.dataset.full || item.querySelector('img').src,
         alt: item.querySelector('img').alt
     }));
 
