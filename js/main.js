@@ -124,6 +124,16 @@
     }
 
     // ===================================
+    // Analytics Events
+    // ===================================
+
+    function trackBookingClick(platform) {
+        if (typeof sa_event === 'function') {
+            sa_event('booking_' + platform);
+        }
+    }
+
+    // ===================================
     // Event Listeners
     // ===================================
 
@@ -180,6 +190,15 @@
 
         // Initial scroll check
         handleNavScroll();
+
+        // Track booking button clicks
+        document.querySelectorAll('a[href*="airbnb.com"]').forEach(link => {
+            link.addEventListener('click', () => trackBookingClick('airbnb'));
+        });
+
+        document.querySelectorAll('a[href*="booking.com"]').forEach(link => {
+            link.addEventListener('click', () => trackBookingClick('bookingcom'));
+        });
     }
 
     // ===================================
