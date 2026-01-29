@@ -13,6 +13,8 @@
     const navToggle = document.getElementById('nav-toggle');
     const navMenu = document.getElementById('nav-menu');
     const navLinks = document.querySelectorAll('.nav-link');
+    const langSelectors = document.querySelectorAll('.lang-selector');
+    const langToggles = document.querySelectorAll('.lang-toggle');
 
     const galleryItems = document.querySelectorAll('.gallery-item');
     const lightbox = document.getElementById('lightbox');
@@ -54,6 +56,21 @@
         navToggle.classList.remove('active');
         navMenu.classList.remove('active');
         document.body.style.overflow = '';
+    }
+
+    // Language selector toggle
+    function toggleLangSelector(e) {
+        e.stopPropagation();
+        const selector = e.currentTarget.closest('.lang-selector');
+        // Close other selectors first
+        langSelectors.forEach(s => {
+            if (s !== selector) s.classList.remove('active');
+        });
+        selector.classList.toggle('active');
+    }
+
+    function closeAllLangSelectors() {
+        langSelectors.forEach(s => s.classList.remove('active'));
     }
 
     // ===================================
@@ -145,6 +162,19 @@
         if (navToggle) {
             navToggle.addEventListener('click', toggleMobileNav);
         }
+
+        // Language selectors
+        langToggles.forEach(toggle => {
+            toggle.addEventListener('click', toggleLangSelector);
+        });
+
+        // Close language selectors when clicking outside
+        document.addEventListener('click', (e) => {
+            const clickedInsideSelector = Array.from(langSelectors).some(s => s.contains(e.target));
+            if (!clickedInsideSelector) {
+                closeAllLangSelectors();
+            }
+        });
 
         // Close mobile nav on link click
         navLinks.forEach(link => {
