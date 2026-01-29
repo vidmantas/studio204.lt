@@ -844,6 +844,10 @@ p {
     color: var(--color-text-light);
 }
 
+.getting-here-card > .btn {
+    margin-top: var(--spacing-md);
+}
+
 /* ===================================
    Reviews Section
    =================================== */
