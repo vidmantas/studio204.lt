@@ -31,6 +31,12 @@ Hosted on GitHub Pages with custom domain (studio204.lt). Push to `main` to depl
 **Analytics:**
 Simple Analytics script at end of body with `data-collect-dnt="true"` for privacy compliance.
 
+## Workflow
+
+- **Always make changes to the English version (index.html) first**
+- Wait for user confirmation that changes are correct
+- Only then apply changes to other language files
+
 ## Key Patterns
 
 - CSS variables defined in `:root` for colors, spacing, typography
