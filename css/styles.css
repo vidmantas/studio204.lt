@@ -1,3 +1,11 @@
+@font-face {
+    font-family: 'Lobster';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/lobster-latin.woff2') format('woff2');
+}
+
 /* ===================================
    CSS Variables & Reset
    =================================== */
@@ -254,6 +262,10 @@ p {
     background-color: var(--color-primary);
     color: white !important;
     border-radius: var(--radius-md);
+    border: 0;
+    font-family: inherit;
+    line-height: inherit;
+    cursor: pointer;
 }
 
 .nav-cta:hover {
@@ -280,7 +292,8 @@ p {
     overflow: hidden;
 }
 
-.nav-dropdown:hover .nav-dropdown-menu {
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
@@ -621,6 +634,11 @@ p {
 }
 
 .gallery-item {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
     position: relative;
     aspect-ratio: 4 / 3;
     overflow: hidden;
@@ -1103,6 +1121,18 @@ p {
     font-size: 0.9rem;
     opacity: 0.7;
     margin-bottom: 0;
+}
+
+.sa-badge {
+    display: inline-block;
+    margin-top: var(--spacing-sm);
+    line-height: 0;
+    opacity: 0.8;
+    transition: opacity var(--transition-fast);
+}
+
+.sa-badge:hover {
+    opacity: 1;
 }
 
 /* ===================================

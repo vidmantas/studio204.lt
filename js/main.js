@@ -107,20 +107,6 @@
 
 
     // ===================================
-    // Smooth Scroll
-    // ===================================
-
-    function smoothScrollTo(target) {
-        const element = document.querySelector(target);
-        if (element) {
-            element.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-    }
-
-    // ===================================
     // Keyboard Navigation
     // ===================================
 
@@ -178,15 +164,7 @@
 
         // Close mobile nav on link click
         navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                closeMobileNav();
-
-                // Smooth scroll for anchor links
-                const href = link.getAttribute('href');
-                if (href.startsWith('#')) {
-                    // Handled by CSS scroll-behavior: smooth
-                }
-            });
+            link.addEventListener('click', closeMobileNav);
         });
 
         // Gallery lightbox
@@ -213,6 +191,16 @@
                     closeLightbox();
                 }
             });
+
+            // Swipe left/right to change image
+            let touchStartX = 0;
+            lightbox.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].clientX;
+            }, { passive: true });
+            lightbox.addEventListener('touchend', (e) => {
+                const dx = e.changedTouches[0].clientX - touchStartX;
+                if (Math.abs(dx) > 50) (dx < 0 ? showNextImage : showPrevImage)();
+            }, { passive: true });
         }
 
         // Keyboard navigation
